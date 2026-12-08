@@ -3,6 +3,7 @@ import { NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-route
 import { request, getSession, logout } from "../http.js";
 import LegalNote from "./LegalNote.jsx";
 import "./AppLayout.css";
+import ChatPanel from "./ChatPanel.jsx"
 
 const ICONS = {
   inicio: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v9l6 4",
@@ -202,6 +203,8 @@ export default function AppLayout() {
 
         <LegalNote />
       </section>
+
+      {ready && !admin && <ChatPanel userId={session.id} />}
     </div>
   );
 }
