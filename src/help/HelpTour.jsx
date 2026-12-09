@@ -53,9 +53,14 @@ export default function HelpTour({ screen }) {
 
   return (
     <>
-      <button type="button" className="help-btn" onClick={start}>
-        <span aria-hidden="true">?</span>
-        Explicame esta pantalla
+      <button
+        type="button"
+        className="help-btn"
+        onClick={start}
+        aria-label="Explicame esta pantalla"
+        title="Explicame esta pantalla"
+      >
+        ?
       </button>
 
       {open && (

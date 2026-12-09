@@ -69,6 +69,14 @@ export default function Learn() {
         </Link>
       </section>
 
+      <section className="lr-hint">
+        <span className="lr-hint-btn" aria-hidden="true">?</span>
+        <p>
+          Cuando entres a la app vas a ver este botón arriba a la derecha. Tocalo y te explica, paso a paso, cada
+          parte de la pantalla en la que estás.
+        </p>
+      </section>
+
       <section>
         <div className="lr-axis">
           <span>Cerca de tu día a día</span>

@@ -20,6 +20,11 @@
 .lr-hero-text p.lr-warn { color: var(--text); padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
 .lr-cta { min-height: 48px; display: inline-flex; align-items: center; text-decoration: none; }
 
+/* Aviso del botón de ayuda */
+.lr-hint { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); }
+.lr-hint p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+.lr-hint-btn { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 18px; }
+
 /* Etapas */
 .lr-axis { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; color: var(--text-muted); }
 .lr-axis i { flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--border)); }
