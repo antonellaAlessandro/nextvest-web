@@ -4,7 +4,10 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Pending from "./pages/Pending.jsx";
 import AppLayout from "./components/AppLayout.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
+import Home from "./pages/Home.jsx";
+import Learn from "./pages/Learn.jsx";
+import LearnStage from "./pages/LearnStage.jsx";
+import LearnExam from "./pages/LearnExam.jsx";
 import Market from "./pages/Market.jsx";
 import Glossary from "./pages/Glossary.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -40,7 +43,10 @@ export default function App() {
       <Route path="/instrumentos/:slug" element={<Instrument />} />
 
       <Route path="/app" element={<AppLayout />}>
-        <Route index element={<Dashboard />} />
+        <Route index element={<Home />} />
+        <Route path="aprender" element={<Learn />} />
+        <Route path="aprender/etapa/:n" element={<LearnStage />} />
+        <Route path="aprender/examen" element={<LearnExam />} />
         <Route path="mercado" element={<Market />} />
         <Route path="actividad" element={<Activity />} />
         <Route path="portafolio" element={<Portfolio />} />

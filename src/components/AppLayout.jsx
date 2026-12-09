@@ -7,6 +7,7 @@ import ChatPanel from "./ChatPanel.jsx"
 
 const ICONS = {
   inicio: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v9l6 4",
+  aprender: "M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5",
   portafolio: "M4 11a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM9 8V6a3 3 0 0 1 6 0v2",
   mercado: "M4 19V9M10 19V5M16 19v-8M22 19H2",
   actividad: "M4 6h16M4 12h16M4 18h10",
@@ -27,6 +28,7 @@ function Icon({ name }) {
 
 const NAV = [
   { to: "/app", label: "Inicio", icon: "inicio", end: true },
+  { to: "/app/aprender", label: "Aprender", icon: "aprender" },
   { to: "/app/portafolio", label: "Portafolio", icon: "portafolio" },
   { to: "/app/mercado", label: "Mercado", icon: "mercado" },
   { to: "/app/actividad", label: "Actividad", icon: "actividad" },
@@ -38,6 +40,7 @@ const NAV = [
 const ADMIN_ITEM = { to: "/app/admin", label: "Administración", icon: "admin" };
 
 const TITLES = {
+  "/app/aprender": "Aprender",
   "/app/portafolio": "Portafolio",
   "/app/mercado": "Mercado",
   "/app/actividad": "Actividad",
@@ -48,6 +51,7 @@ const TITLES = {
 };
 
 const SUBTITLES = {
+  "/app/aprender": "Cinco etapas y un examen antes de operar",
   "/app/glosario": "Palabras que aparecen en NextVest, explicadas en simple",
   "/app/admin": "Cuentas de usuarios",
   "/app/cuenta": "Tus datos, tu contraseña y tu perfil de inversor",
@@ -86,6 +90,7 @@ export default function AppLayout() {
 
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [learning, setLearning] = useState(null);
   const [admin, setAdmin] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -95,17 +100,20 @@ export default function AppLayout() {
     if (!allowed) return;
     let alive = true;
     (async () => {
-      const [u, p, a] = await Promise.allSettled([
+      const [u, p, a, l] = await Promise.allSettled([
         request(`/api/users/${session.id}`),
         // Ruta asumida; si todavía no existe, se toma como "sin perfil".
         request(`/api/risk-profiles/user/${session.id}`),
         // El backend no informa el rol en /api/users: si /api/admin responde, la cuenta es admin.
         request("/api/admin/users"),
+        request(`/api/learning/user/${session.id}`),
       ]);
       if (!alive) return;
       if (u.status === "fulfilled") setUser(u.value);
       setAdmin(a.status === "fulfilled");
       setProfile(p.status === "fulfilled" && p.value ? p.value : null);
+      // Si no se pudo leer, queda en null y la app no bloquea nada (el servidor igual valida).
+      setLearning(l.status === "fulfilled" && l.value ? l.value : null);
       setReady(true);
     })();
     return () => {
@@ -139,6 +147,14 @@ export default function AppLayout() {
       setProfile(await request(`/api/risk-profiles/user/${session.id}`));
     } catch {
       setProfile(null);
+    }
+  }
+
+  async function reloadLearning() {
+    try {
+      setLearning(await request(`/api/learning/user/${session.id}`));
+    } catch {
+      /* se mantiene el dato anterior */
     }
   }
 
@@ -180,11 +196,11 @@ export default function AppLayout() {
                 <h1>
                   Hola, <em>{name}</em>
                 </h1>
-                <p>Resumen de tu portafolio</p>
+                <p>{learning && !learning.enabled ? "Tu ruta de aprendizaje antes de operar" : "Resumen de tu portafolio"}</p>
               </>
             ) : (
               <>
-                <h1>{TITLES[location.pathname] ?? "NextVest"}</h1>
+                <h1>{TITLES[location.pathname] ?? (location.pathname.startsWith("/app/aprender") ? "Aprender" : "NextVest")}</h1>
                 {SUBTITLES[location.pathname] && <p>{SUBTITLES[location.pathname]}</p>}
               </>
             )}
@@ -199,7 +215,7 @@ export default function AppLayout() {
           </div>
         </header>
 
-        {ready ? <Outlet context={{ user, profile, admin, reloadProfile, reloadUser }} /> : <p className="app-loading">Cargando…</p>}
+        {ready ? <Outlet context={{ user, profile, learning, admin, reloadProfile, reloadUser, reloadLearning }} /> : <p className="app-loading">Cargando…</p>}
 
         <LegalNote />
       </section>

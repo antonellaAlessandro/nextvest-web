@@ -14,6 +14,7 @@ import {
   PROFILE_NAME,
 } from "../helpers.js";
 import "./Market.css";
+import "./Learn.css";
 
 const TYPE_FILTERS = [
   { key: "ALL", label: "Todos" },
@@ -189,7 +190,9 @@ function OrderPanel({ mode, target, balance, profile, userId, onDone, onClose })
 /* ---------- Pantalla ---------- */
 
 export default function Market() {
-  const { profile } = useOutletContext();
+  const { profile, learning } = useOutletContext();
+  // Mientras no esté habilitado, Mercado se puede mirar pero no operar.
+  const locked = Boolean(learning && !learning.enabled);
   const userId = getSession()?.id;
   const [params, setParams] = useSearchParams();
 
@@ -223,7 +226,7 @@ export default function Market() {
 
   /* Qué instrumento y qué acción están elegidos (vienen en la URL) */
   const action = params.get("accion");
-  const mode = action === "vender" ? "sell" : action === "comprar" ? "buy" : null;
+  const mode = locked ? null : action === "vender" ? "sell" : action === "comprar" ? "buy" : null;
   const idParam = params.get("instrumento");
   const tickerParam = params.get("ticker");
 
@@ -264,6 +267,14 @@ export default function Market() {
     <div className="mk">
       {error && <div className="mk-error" role="alert">{error}</div>}
 
+      {locked && (
+        <div className="mk-lock" role="status">
+          <b>Operar todavía está bloqueado</b>
+          <span>Completá la ruta de aprendizaje y aprobá el examen para habilitar Comprar y Vender.</span>
+          <Link className="btn btn-primary" to="/app/aprender">Ir a mi ruta</Link>
+        </div>
+      )}
+
       <div className="mk-grid">
         <section className="mk-card">
           <h3>Instrumentos disponibles</h3>
@@ -302,9 +313,9 @@ export default function Market() {
                   {money(i.price)}
                   {i.change != null && <span className={`mk-chg ${tone(i.change)}`}>{pct(i.change)}</span>}
                 </div>
-                <button type="button" className="mk-act buy" onClick={() => choose(i, "comprar")}>Comprar</button>
+                <button type="button" className="mk-act buy" disabled={locked} title={locked ? "Completá la ruta de aprendizaje para operar" : undefined} onClick={() => choose(i, "comprar")}>Comprar</button>
                 {held > 0 && (
-                  <button type="button" className="mk-act" onClick={() => choose(i, "vender")}>Vender</button>
+                  <button type="button" className="mk-act" disabled={locked} onClick={() => choose(i, "vender")}>Vender</button>
                 )}
               </div>
             );
