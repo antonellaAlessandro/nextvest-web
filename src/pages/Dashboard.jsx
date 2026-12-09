@@ -151,7 +151,7 @@ export default function Dashboard() {
 
       <div className="dash-grid">
         {/* Valor del portafolio */}
-        <section className="dash-card dash-total">
+        <section className="dash-card dash-total" data-help="valor">
           <h3>Valor del <Term id="portafolio">portafolio</Term></h3>
           <div className="dash-amt num">{money(totalValue)}</div>
           {positions.length === 0 ? (
@@ -166,7 +166,7 @@ export default function Dashboard() {
 
         {/* Saldo, o primeros pasos si todavía no hay perfil */}
         {hasProfile ? (
-          <section className="dash-card dash-cash">
+          <section className="dash-card dash-cash" data-help="saldo">
             <h3><Term id="saldo">Saldo disponible</Term></h3>
             <div className="dash-amt-sm num">{money(balance)}</div>
             {adding ? (
@@ -208,7 +208,7 @@ export default function Dashboard() {
         )}
 
         {/* Mercado */}
-        <section className="dash-card dash-watch">
+        <section className="dash-card dash-watch" data-help="mercado">
           <h3>Mercado</h3>
           {shownMarket.length === 0 && <p className="dash-muted">No hay instrumentos para mostrar.</p>}
           {shownMarket.map((i) => (
@@ -237,7 +237,7 @@ export default function Dashboard() {
         </section>
 
         {/* Mi portafolio */}
-        <section className="dash-card dash-port">
+        <section className="dash-card dash-port" data-help="portafolio">
           <h3>Mi portafolio</h3>
           {shownPositions.length === 0 ? (
             <div className="dash-empty">
@@ -267,7 +267,7 @@ export default function Dashboard() {
       </div>
 
       {/* Evolución */}
-      <section className="dash-card dash-perf">
+      <section className="dash-card dash-perf" data-help="evolucion">
         <div className="dash-perf-head">
           <h3>Evolución del portafolio</h3>
           {positions.length > 0 && SHOW_DEMO_CHART && <small>Datos de ejemplo</small>}

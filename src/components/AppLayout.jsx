@@ -3,7 +3,8 @@ import { NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-route
 import { request, getSession, logout } from "../http.js";
 import LegalNote from "./LegalNote.jsx";
 import "./AppLayout.css";
-import ChatPanel from "./ChatPanel.jsx"
+import ChatPanel from "./ChatPanel.jsx";
+import HelpTour from "../help/HelpTour.jsx";
 
 const ICONS = {
   inicio: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v9l6 4",
@@ -133,6 +134,13 @@ export default function AppLayout() {
   const name = displayName(user, session.email);
   const isHome = location.pathname === "/app" || location.pathname === "/app/";
 
+  // Pantalla que tiene guía "Explicame esta pantalla" (Inicio solo cuando muestra el resumen).
+  const path = location.pathname.replace(/\/$/, "");
+  const HELP_SCREENS = { "/app/mercado": "mercado", "/app/portafolio": "portafolio", "/app/actividad": "actividad" };
+  let helpScreen = HELP_SCREENS[path] ?? null;
+  if (path === "/app" && !(learning && !learning.enabled)) helpScreen = "inicio";
+  if (admin) helpScreen = null;
+
   // Se llama después del test para que toda la app vea el perfil nuevo.
   async function reloadUser() {
     try {
@@ -208,11 +216,14 @@ export default function AppLayout() {
             )}
           </div>
 
-          <div className="app-who">
-            <div className="app-av">{name ? name.charAt(0) : "?"}</div>
-            <div>
-              <b>{name}</b>
-              <span>{ready ? (admin ? "Administrador" : profileLabel(profile)) : " "}</span>
+          <div className="app-head-right">
+            {ready && helpScreen && <HelpTour key={helpScreen} screen={helpScreen} />}
+            <div className="app-who">
+              <div className="app-av">{name ? name.charAt(0) : "?"}</div>
+              <div>
+                <b>{name}</b>
+                <span>{ready ? (admin ? "Administrador" : profileLabel(profile)) : " "}</span>
+              </div>
             </div>
           </div>
         </header>

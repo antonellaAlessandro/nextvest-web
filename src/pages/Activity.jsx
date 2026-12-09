@@ -52,10 +52,10 @@ export default function Activity() {
     <div className="ac">
       {error && <div className="ac-error" role="alert">{error}</div>}
 
-      <section className="ac-card">
+      <section className="ac-card" data-help="historial">
         <div className="ac-head">
           <h3>Historial de operaciones</h3>
-          <div className="ac-seg" role="tablist" aria-label="Filtrar por tipo">
+          <div className="ac-seg" role="tablist" aria-label="Filtrar por tipo" data-help="filtros">
             {FILTERS.map((f) => (
               <button
                 key={f.key}
@@ -72,7 +72,7 @@ export default function Activity() {
         </div>
 
         {shown.length === 0 ? (
-          <div className="ac-empty">
+          <div className="ac-empty" data-help="vacio">
             <b>{orders.length === 0 ? "Todavía no hiciste operaciones" : "No hay operaciones de este tipo"}</b>
             <span>
               {orders.length === 0
@@ -81,10 +81,10 @@ export default function Activity() {
             </span>
           </div>
         ) : (
-          shown.map((o) => {
+          shown.map((o, idx) => {
             const t = TYPES[o.type] ?? { label: o.type, cls: "" };
             return (
-              <div className="ac-row" key={o.id}>
+              <div className="ac-row" key={o.id} data-help={idx === 0 ? "fila" : undefined}>
                 <div className="ac-tile">{initials(o.ticker)}</div>
                 <div className="ac-nm">
                   <b>{o.ticker}</b>

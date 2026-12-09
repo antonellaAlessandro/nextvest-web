@@ -1,0 +1,41 @@
+/* Guía "Explicame esta pantalla". Usa las variables de color de la app (index.css). */
+
+.app-head-right { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+
+.help-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px 0 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+.help-btn:hover { border-color: var(--accent); }
+.help-btn span {
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-size: 13px;
+}
+
+/* Elemento resaltado: el resto de la pantalla se oscurece */
+.help-hl {
+  position: relative; z-index: 900;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62), 0 0 0 2px var(--accent);
+  border-radius: 18px;
+  transition: box-shadow 0.2s;
+}
+
+.help-card {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1000;
+  width: calc(100% - 48px); max-width: 520px; box-sizing: border-box; padding: 22px 26px;
+  border-radius: 22px; background: #130f15; border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.help-card.at-top { top: 28px; bottom: auto; }
+.help-top { display: flex; align-items: center; justify-content: space-between; }
+.help-kicker { font-size: 12px; letter-spacing: 1px; color: var(--accent); }
+.help-x { width: 44px; height: 44px; margin: -10px -12px 0 0; border: 0; background: transparent; color: var(--text-muted); font-size: 26px; cursor: pointer; }
+.help-card h2 { margin: 6px 0 0; font-size: 20px; font-weight: 400; }
+.help-card p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.help-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.help-skip { min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 14px; cursor: pointer; }
+.help-nav { display: flex; gap: 8px; }
+.help-nav .btn { min-height: 46px; }
+
+@media (prefers-reduced-motion: reduce) { .help-hl { transition: none; } }

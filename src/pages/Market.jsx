@@ -89,7 +89,7 @@ function OrderPanel({ mode, target, balance, profile, userId, onDone, onClose })
   const balanceAfter = isBuy ? balance - total : balance + total;
 
   return (
-    <aside className="mk-panel">
+    <aside className="mk-panel" data-help="orden">
       <div className="mk-panel-head">
         <div>
           <h3>{step === "confirm" ? "Confirmá la orden" : step === "done" ? "Orden ejecutada" : `${verb} ${target.ticker}`}</h3>
@@ -276,10 +276,10 @@ export default function Market() {
       )}
 
       <div className="mk-grid">
-        <section className="mk-card">
+        <section className="mk-card" data-help="lista">
           <h3>Instrumentos disponibles</h3>
 
-          <div className="mk-seg" role="tablist" aria-label="Filtrar por tipo">
+          <div className="mk-seg" role="tablist" aria-label="Filtrar por tipo" data-help="filtros">
             {TYPE_FILTERS.map((f) => (
               <button
                 key={f.key}
@@ -296,11 +296,11 @@ export default function Market() {
 
           {visible.length === 0 && <p className="mk-muted">No hay instrumentos para mostrar.</p>}
 
-          {visible.map((i) => {
+          {visible.map((i, idx) => {
             const held = heldOf(i.ticker);
             const selected = target && target.ticker === i.ticker;
             return (
-              <div className={`mk-row${selected ? " sel" : ""}`} key={i.id}>
+              <div className={`mk-row${selected ? " sel" : ""}`} key={i.id} data-help={idx === 0 ? "fila" : undefined}>
                 <div className="mk-tile">{initials(i.ticker)}</div>
                 <div className="mk-nm">
                   <b>{i.ticker}</b>
@@ -334,7 +334,7 @@ export default function Market() {
             onClose={close}
           />
         ) : (
-          <aside className="mk-panel mk-empty">
+          <aside className="mk-panel mk-empty" data-help="orden">
             {mode ? (
               <>
                 <b>No encontramos ese instrumento</b>

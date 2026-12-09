@@ -87,20 +87,20 @@ export default function Portfolio() {
       {error && <div className="po-error" role="alert">{error}</div>}
 
       {positions.length === 0 ? (
-        <section className="po-card po-empty">
+        <section className="po-card po-empty" data-help="vacio">
           <b>Tu portafolio está vacío</b>
           <span>Cuando hagas tu primera compra, tus instrumentos van a aparecer acá.</span>
           <Link to="/app/mercado" className="btn btn-primary">Ir al mercado</Link>
         </section>
       ) : (
         <div className="po-grid">
-          <section className="po-card">
+          <section className="po-card" data-help="posiciones">
             <div className="po-head">
               <div>
                 <h3>Mi portafolio</h3>
                 <p className="po-muted">Valor total</p>
               </div>
-              <div className="po-total">
+              <div className="po-total" data-help="total">
                 <b className="num">{money(totalValue)}</b>
                 {totalGain !== null && (
                   <span className={`num ${tone(totalGain)}`}>
@@ -150,7 +150,7 @@ export default function Portfolio() {
             ))}
           </section>
 
-          <section className="po-card">
+          <section className="po-card" data-help="distribucion">
             <h3>Distribución</h3>
             {slices.length > 0 ? (
               <>
