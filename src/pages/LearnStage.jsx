@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { request, getSession } from "../http.js";
 import { getStage, STAGES, TOTAL_STAGES } from "../learning/content.js";
@@ -47,11 +47,17 @@ function QuickQuestion({ quick }) {
 export default function LearnStage() {
   const { n } = useParams();
   const navigate = useNavigate();
-  const { learning, reloadLearning } = useOutletContext();
+  const { learning, profile, reloadLearning } = useOutletContext();
   const userId = getSession()?.id;
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  // Al entrar a una etapa se vuelve a leer el estado de la ruta (por ejemplo, al volver del test de perfil).
+  useEffect(() => {
+    reloadLearning();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
 
   const stage = getStage(n);
   if (!stage) return <Navigate to="/app/aprender" replace />;
@@ -71,7 +77,8 @@ export default function LearnStage() {
     );
   }
 
-  const needsTest = stage.needsProfile && !learning.profileDone;
+  const hasProfile = Boolean(profile) || learning.profileDone;
+  const needsTest = stage.needsProfile && !hasProfile;
 
   async function complete() {
     setSaving(true);
@@ -101,12 +108,14 @@ export default function LearnStage() {
         </div>
       </header>
 
+      {stage.previously && <p className="lr-prev">{stage.previously}</p>}
+
       <article className="lr-card">
         <p className="lr-intro">{stage.intro}</p>
         {stage.sections.map((s) => (
           <div key={s.title} className="lr-sec">
             <h3>{s.title}</h3>
-            {s.text && <p>{s.text}</p>}
+            {s.text && <p><Rich text={s.text} /></p>}
             {s.items && (
               <ul>
                 {s.items.map((it) => (
@@ -125,7 +134,25 @@ export default function LearnStage() {
         <p><Rich text={stage.nextvest} /></p>
       </aside>
 
+      {stage.takeaways && (
+        <section className="lr-take">
+          <span className="lr-kicker">LO QUE TE LLEVÁS</span>
+          <ul>
+            {stage.takeaways.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {stage.quick && <QuickQuestion key={stage.n} quick={stage.quick} />}
+
+      {stage.next && (
+        <section className="lr-next">
+          <span className="lr-kicker">LO QUE SIGUE</span>
+          <p>{stage.next}</p>
+        </section>
+      )}
 
       {error && <p className="lr-error" role="alert">{error}</p>}
 

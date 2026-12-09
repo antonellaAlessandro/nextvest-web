@@ -148,6 +148,8 @@ export default function AppLayout() {
     } catch {
       setProfile(null);
     }
+    // El perfil cuenta para la etapa 3 de la ruta: se actualiza el estado de la ruta también.
+    await reloadLearning();
   }
 
   async function reloadLearning() {
