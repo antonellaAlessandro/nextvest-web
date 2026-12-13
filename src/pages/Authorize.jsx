@@ -90,7 +90,7 @@ export default function Authorize() {
         <h1>{info.expired && !info.used ? "El link venció" : "Este link ya no se puede usar"}</h1>
         <p className="az-lead">
           {info.expired && !info.used
-            ? "Los links de autorización duran 48 horas. Pedile a quien se registró que solicite uno nuevo."
+            ? "Los links de autorización duran 48 horas. Pedile a quien se registró que se comunique con NextVest para recibir uno nuevo."
             : "La cuenta ya fue autorizada o rechazada con este link."}
         </p>
       </>

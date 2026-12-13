@@ -22,8 +22,9 @@ export default function Pending() {
       }
     >
       <p className="muted" style={{ margin: 0, lineHeight: 1.6 }}>
-        Para operar, un representante legal tiene que autorizar la cuenta. Cuando esté
-        autorizada, vas a poder ingresar y completar el test de perfil de inversor.
+        Para operar, un representante legal tiene que autorizar la cuenta. Le enviamos un mail
+        con un link para aceptar o rechazar; el link vale 48 horas. Cuando esté autorizada,
+        vas a recibir un aviso y vas a poder ingresar y completar el test de perfil de inversor.
       </p>
       {isLoggedIn() ? (
         <button type="button" className="btn btn-ghost" onClick={handleLogout}>

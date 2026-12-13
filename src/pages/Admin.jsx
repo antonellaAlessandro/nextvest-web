@@ -65,9 +65,8 @@ export default function Admin() {
   const [confirming, setConfirming] = useState(null);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState("");
-  const [link, setLink] = useState(null);
-  const [linking, setLinking] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendMsg, setResendMsg] = useState("");
 
 
   useEffect(() => {
@@ -89,7 +88,7 @@ export default function Admin() {
     setDetail(null);
     setConfirming(null);
     setActionError("");
-    setLink(null);
+    setResendMsg("");
     setCopied(false);
     setDetailLoading(true);
     try {
@@ -119,26 +118,19 @@ export default function Admin() {
     }
   }
 
-  async function generateLink() {
-    setLinking(true);
+  // El mail al representante sale solo al registrarse. Esto genera un token nuevo y lo reenvía
+  // (sirve si el mail no llegó o si pasaron las 48 horas).
+  async function resendMail() {
+    setResending(true);
     setActionError("");
-    setCopied(false);
+    setResendMsg("");
     try {
-      const res = await request(`/api/authorization/user/${selectedId}/token`, { method: "POST" });
-      setLink({ url: `${window.location.origin}/autorizar/${res.uuid}`, expiration: res.expiration });
+      const res = await request(`/api/admin/users/${selectedId}/resend-authorization`, { method: "POST" });
+      setResendMsg(`Mail enviado a ${res.sentTo}. El link vence en 48 horas.`);
     } catch (e) {
       setActionError(e.message);
     } finally {
-      setLinking(false);
-    }
-  }
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(link.url);
-      setCopied(true);
-    } catch {
-      setCopied(false);
+      setResending(false);
     }
   }
 
@@ -268,33 +260,20 @@ export default function Admin() {
 
                 {detail.accountStatus === "PENDIENTE" && !isSelf && (
                   <div className="ad-link">
-                    <h4>Link de autorización</h4>
+                    <h4>Autorización del representante</h4>
                     {!rep ? (
                       <p className="ad-muted">La cuenta no tiene un representante legal cargado.</p>
-                    ) : link ? (
-                      <>
-                        <input className="ad-link-input" readOnly value={link.url} onFocus={(e) => e.target.select()} aria-label="Link de autorización" />
-                        <div className="ad-actions">
-                          <button type="button" className="btn btn-primary" onClick={copyLink}>
-                            {copied ? "Copiado" : "Copiar link"}
-                          </button>
-                          <button type="button" className="btn btn-ghost" disabled={linking} onClick={generateLink}>
-                            Generar otro
-                          </button>
-                        </div>
-                        <p className="ad-muted">
-                          Vence el {new Date(link.expiration).toLocaleString("es-AR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.
-                          Hacéselo llegar al representante: {rep.email}.
-                        </p>
-                      </>
                     ) : (
                       <>
-                        <p className="ad-muted">Generá un link para que el representante autorice o rechace la cuenta.</p>
+                        <p className="ad-muted">
+                          Al registrarse, el mail con el link ya le llegó a {rep.email}. Si no lo recibió o venció, reenviá uno nuevo.
+                        </p>
                         <div className="ad-actions">
-                          <button type="button" className="btn btn-ghost" disabled={linking} onClick={generateLink}>
-                            {linking ? "Generando…" : "Generar link"}
+                          <button type="button" className="btn btn-ghost" disabled={resending} onClick={resendMail}>
+                            {resending ? "Enviando…" : "Reenviar mail"}
                           </button>
                         </div>
+                        {resendMsg && <p className="ad-muted" role="status">{resendMsg}</p>}
                       </>
                     )}
                   </div>
