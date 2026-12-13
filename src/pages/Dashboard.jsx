@@ -72,32 +72,24 @@ function EvolutionChart({ points }) {
           </linearGradient>
         </defs>
         {g.yLabels.map((l) => (
-          <g key={l.y}>
-            <line x1={left} x2={W} y1={l.y} y2={l.y} stroke="rgba(255,255,255,.08)" />
-            <text x="0" y={l.y + 4} fill="#cabfc8" fontSize="11" fontFamily="Poppins, sans-serif">{l.text}</text>
-          </g>
-        ))}
-        {g.xIdx.map((i, k) => (
-          <text
-            key={i}
-            x={g.xy[i][0]}
-            y={H - 6}
-            fill="#cabfc8"
-            fontSize="11"
-            textAnchor={k === 0 ? "start" : k === 2 ? "end" : "middle"}
-            fontFamily="Poppins, sans-serif"
-          >
-            {fmtShort(points[i].date)}
-          </text>
+          <line key={l.y} x1={left} x2={W} y1={l.y} y2={l.y} stroke="rgba(255,255,255,.08)" />
         ))}
         <path d={g.area} fill="url(#dashArea)" />
         <path d={g.d} fill="none" stroke="#e4bde0" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         <line x1={px} x2={px} y1={py} y2={H - bot} stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
       </svg>
+      {g.yLabels.map((l) => (
+        <span key={l.y} className="dash-ylab num" style={{ top: `${(l.y / H) * 100}%` }}>{l.text}</span>
+      ))}
+      {g.xIdx.map((i, k) => (
+        <span key={i} className={`dash-xlab num x${k}`} style={{ left: `${(g.xy[i][0] / W) * 100}%` }}>
+          {fmtShort(points[i].date)}
+        </span>
+      ))}
       <span className="dash-dot" style={{ left: `${(px / W) * 100}%`, top: `${(py / H) * 100}%` }} />
       <div
-        className="dash-tip"
-        style={{ left: `${Math.min(88, Math.max(12, (px / W) * 100))}%`, top: `${(py / H) * 100 - 4}%` }}
+        className={`dash-tip${py < 70 ? " below" : ""}`}
+        style={{ left: `${Math.min(88, Math.max(12, (px / W) * 100))}%`, top: `${(py / H) * 100 + (py < 70 ? 5 : -4)}%` }}
       >
         <span>{fmtDate(points[active].date)}</span>
         <b className="num">{money(points[active].value)}</b>

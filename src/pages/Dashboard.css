@@ -360,6 +360,32 @@ a.dash-act.buy:hover {
   height: 100%;
 }
 
+.dash-ylab,
+.dash-xlab {
+  position: absolute;
+  font-size: 11px;
+  line-height: 1;
+  color: #cabfc8;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.dash-ylab {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.dash-xlab {
+  bottom: 2px;
+}
+.dash-xlab.x0 { transform: none; }
+.dash-xlab.x1 { transform: translateX(-50%); }
+.dash-xlab.x2 { transform: translateX(-100%); }
+
+.dash-tip.below {
+  transform: translate(-50%, 0);
+}
+
 .dash-dot {
   position: absolute;
   width: 12px;
