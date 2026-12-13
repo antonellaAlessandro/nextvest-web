@@ -360,8 +360,21 @@ a.dash-act.buy:hover {
   height: 100%;
 }
 
+.dash-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d9a8d4;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
 .dash-tip {
   position: absolute;
+  pointer-events: none;
   transform: translate(-50%, -100%);
   padding: 9px 13px;
   border-radius: 12px;

@@ -27,7 +27,7 @@ export const HELP = {
     {
       id: "evolucion",
       title: "Evolución del portafolio",
-      body: "Muestra cuánto valía tu portafolio a lo largo del tiempo. Por ahora el gráfico usa datos de ejemplo. Mirá la tendencia de varias semanas, no un solo día.",
+      body: "Muestra cómo fue cambiando el valor de tus inversiones día a día, calculado con las operaciones que hiciste. El último punto es el valor de hoy. Pasá el mouse por la línea para ver cada día.",
     },
   ],
   mercado: [

@@ -4,64 +4,103 @@ import { request, getSession } from "../http.js";
 import { money, pct, tone, asList, initials, normalizeInstrument, normalizePosition } from "../helpers.js";
 import "./Dashboard.css";
 
-/* El backend todavía no guarda historial del portafolio.
-   Mientras tanto, el gráfico usa datos de ejemplo y lo aclara en pantalla.
-   Pasalo a false para mostrar el estado vacío. */
-const SHOW_DEMO_CHART = true;
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
+const fmtDate = (iso) => {
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
+};
+const fmtShort = (iso) => {
+  const [, m, d] = iso.split("-");
+  return `${Number(d)} ${MONTHS[Number(m) - 1]}`;
+};
+const compact = (v) => {
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 1 })} M`;
+  if (v >= 1e3) return `${Math.round(v / 1e3)} k`;
+  return String(Math.round(v));
+};
 
+/* ---------- Gráfico de evolución (viene del backend, calculado con las órdenes) ---------- */
 
-/* ---------- Gráfico (datos de ejemplo) ---------- */
-
-const RAW = [150,168,176,160,172,190,184,172,160,168,176,172,164,158,166,172,168,160,152,158,170,178,172,165,160,156,150,158,170,176,170,160,150,146,152,166,178,190,178,166,172,182,176,160,138,128,136,148,152,144,130,118,110,104,112,118,126,118,106,98,92,86,90,98,92,84,78,82,92,98,88,80];
-const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const Y_LABELS = ["1,4 M", "1,2 M", "1,0 M", "800 k", "600 k"];
-
-function EvolutionChart() {
-  const W = 960, H = 190, top = 14, bot = 26, left = 44;
+function EvolutionChart({ points }) {
+  const W = 960, H = 190, top = 14, bot = 26, left = 52;
+  const [hover, setHover] = useState(null);
+  const n = points.length;
 
   const g = useMemo(() => {
-    const min = 40, max = 215, n = RAW.length;
-    const pts = RAW.map((v, i) => [left + (i * (W - left)) / (n - 1), top + (1 - (v - min) / (max - min)) * (H - top - bot)]);
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 0; i < n - 1; i++) {
-      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+    const vals = points.map((p) => p.value);
+    let min = Math.min(...vals), max = Math.max(...vals);
+    if (min === max) {
+      const base = min || 1;
+      min = base * 0.9;
+      max = base * 1.1;
     }
-    const area = `${d} L${pts[n - 1][0]} ${H - bot} L${pts[0][0]} ${H - bot} Z`;
-    const k = Math.round(n * 0.42);
-    return { d, area, px: pts[k][0], py: pts[k][1] };
-  }, []);
+    const pad = (max - min) * 0.1;
+    min = Math.max(0, min - pad);
+    max += pad;
+    const xy = points.map((p, i) => [
+      left + (i * (W - left)) / (n - 1),
+      top + (1 - (p.value - min) / (max - min)) * (H - top - bot),
+    ]);
+    const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+    const area = `${d} L${xy[n - 1][0]} ${H - bot} L${xy[0][0]} ${H - bot} Z`;
+    const yLabels = [0, 1, 2, 3, 4].map((k) => ({
+      y: top + (k * (H - top - bot)) / 4,
+      text: compact(max - (k * (max - min)) / 4),
+    }));
+    const xIdx = [0, Math.floor((n - 1) / 2), n - 1];
+    return { xy, d, area, yLabels, xIdx };
+  }, [points, n]);
+
+  const active = hover ?? n - 1;
+  const [px, py] = g.xy[active];
+
+  function onMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * W;
+    const i = Math.round(((x - left) / (W - left)) * (n - 1));
+    setHover(Math.min(n - 1, Math.max(0, i)));
+  }
 
   return (
-    <div className="dash-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Evolución del portafolio, datos de ejemplo">
+    <div className="dash-chart" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Evolución del valor de tus inversiones">
         <defs>
           <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#d9a8d4" stopOpacity=".45" />
             <stop offset="1" stopColor="#d9a8d4" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {Y_LABELS.map((l, i) => {
-          const y = top + (i * (H - top - bot)) / 4;
-          return (
-            <g key={l}>
-              <line x1={left} x2={W} y1={y} y2={y} stroke="rgba(255,255,255,.08)" />
-              <text x="0" y={y + 4} fill="#cabfc8" fontSize="11" fontFamily="Poppins, sans-serif">{l}</text>
-            </g>
-          );
-        })}
-        {MONTHS.map((m, i) => (
-          <text key={m} x={left + ((i + 0.5) * (W - left)) / 12} y={H - 6} fill="#cabfc8" fontSize="11" textAnchor="middle" fontFamily="Poppins, sans-serif">{m}</text>
+        {g.yLabels.map((l) => (
+          <g key={l.y}>
+            <line x1={left} x2={W} y1={l.y} y2={l.y} stroke="rgba(255,255,255,.08)" />
+            <text x="0" y={l.y + 4} fill="#cabfc8" fontSize="11" fontFamily="Poppins, sans-serif">{l.text}</text>
+          </g>
+        ))}
+        {g.xIdx.map((i, k) => (
+          <text
+            key={i}
+            x={g.xy[i][0]}
+            y={H - 6}
+            fill="#cabfc8"
+            fontSize="11"
+            textAnchor={k === 0 ? "start" : k === 2 ? "end" : "middle"}
+            fontFamily="Poppins, sans-serif"
+          >
+            {fmtShort(points[i].date)}
+          </text>
         ))}
         <path d={g.area} fill="url(#dashArea)" />
         <path d={g.d} fill="none" stroke="#e4bde0" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <line x1={g.px} x2={g.px} y1={g.py} y2={H - bot} stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
-        <circle cx={g.px} cy={g.py} r="6" fill="#fff" stroke="#d9a8d4" strokeWidth="3" />
+        <line x1={px} x2={px} y1={py} y2={H - bot} stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="dash-tip" style={{ left: `${(g.px / W) * 100}%`, top: `${(g.py / H) * 100 - 4}%` }}>
-        <span>1 jun 2026</span>
-        <b className="num">$ 1.164.500,00</b>
+      <span className="dash-dot" style={{ left: `${(px / W) * 100}%`, top: `${(py / H) * 100}%` }} />
+      <div
+        className="dash-tip"
+        style={{ left: `${Math.min(88, Math.max(12, (px / W) * 100))}%`, top: `${(py / H) * 100 - 4}%` }}
+      >
+        <span>{fmtDate(points[active].date)}</span>
+        <b className="num">{money(points[active].value)}</b>
       </div>
     </div>
   );
@@ -76,6 +115,7 @@ export default function Dashboard() {
 
   const [wallet, setWallet] = useState(null);
   const [positions, setPositions] = useState([]);
+  const [evolution, setEvolution] = useState([]);
   const [market, setMarket] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -93,6 +133,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     let alive = true;
+    // La evolución se pide aparte: si falla, el resto de la pantalla sigue funcionando.
+    request(`/api/portfolios/user/${userId}/evolution`)
+      .then((e) => { if (alive) setEvolution(asList(e, "evolution")); })
+      .catch(() => {});
     (async () => {
       const [w, p, m] = await Promise.allSettled([
         request(`/api/wallets/user/${userId}`),
@@ -142,6 +186,7 @@ export default function Dashboard() {
   if (loading) return <p className="dash-muted">Cargando…</p>;
 
   const shownMarket = market.slice(0, 3);
+  const hasEvolution = evolution.length >= 2;
   const shownPositions = positions.slice(0, 3);
 
   return (
@@ -269,14 +314,14 @@ export default function Dashboard() {
       <section className="dash-card dash-perf" data-help="evolucion">
         <div className="dash-perf-head">
           <h3>Evolución del portafolio</h3>
-          {positions.length > 0 && SHOW_DEMO_CHART && <small>Datos de ejemplo</small>}
+          {hasEvolution && <small>Valor estimado según tus operaciones</small>}
         </div>
-        {positions.length > 0 && SHOW_DEMO_CHART ? (
-          <EvolutionChart />
+        {hasEvolution ? (
+          <EvolutionChart points={evolution} />
         ) : (
           <div className="dash-empty">
             <b>Todavía no hay datos para mostrar</b>
-            <span>El gráfico se arma a medida que invertís.</span>
+            <span>El gráfico se arma con tus operaciones. Con más de un día de actividad vas a ver la línea.</span>
           </div>
         )}
       </section>
