@@ -47,9 +47,9 @@ const DIFFERENCES = [
     icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
   },
   {
-    title: "Glosario en cada pantalla",
-    text: "Si hay una palabra que no conocés, la tocás y te lleva a su explicación, sin salir de la app.",
-    icon: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6",
+    title: "Aprendés antes de operar",
+    text: "Un recorrido de cinco etapas y un examen corto. Cuando lo aprobás, se habilita el simulador.",
+    icon: "M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5",
   },
   {
     title: "Un chat que conoce tu portafolio",

@@ -9,7 +9,6 @@ import Learn from "./pages/Learn.jsx";
 import LearnStage from "./pages/LearnStage.jsx";
 import LearnExam from "./pages/LearnExam.jsx";
 import Market from "./pages/Market.jsx";
-import Glossary from "./pages/Glossary.jsx";
 import Profile from "./pages/Profile.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Activity from "./pages/Activity.jsx";
@@ -52,7 +51,6 @@ export default function App() {
         <Route path="portafolio" element={<Portfolio />} />
         <Route path="perfil" element={<Profile />} />
         <Route path="cuenta" element={<Account />} />
-        <Route path="glosario" element={<Glossary />} />
         <Route path="admin" element={<Admin />} />
       </Route>
 

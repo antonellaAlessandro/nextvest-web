@@ -13,7 +13,6 @@ const ICONS = {
   mercado: "M4 19V9M10 19V5M16 19v-8M22 19H2",
   actividad: "M4 6h16M4 12h16M4 18h10",
   perfil: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0",
-  glosario: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6",
   admin: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
   cuenta: "M3 6h18v12H3zM8 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 16a3 3 0 0 1 6 0M14 10h4M14 14h4",
   salir: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
@@ -35,7 +34,6 @@ const NAV = [
   { to: "/app/actividad", label: "Actividad", icon: "actividad" },
   { to: "/app/perfil", label: "Perfil de inversor", icon: "perfil" },
   { to: "/app/cuenta", label: "Mi cuenta", icon: "cuenta" },
-  { to: "/app/glosario", label: "Glosario", icon: "glosario" },
 ];
 
 const ADMIN_ITEM = { to: "/app/admin", label: "Administración", icon: "admin" };
@@ -47,13 +45,11 @@ const TITLES = {
   "/app/actividad": "Actividad",
   "/app/perfil": "Perfil de inversor",
   "/app/cuenta": "Mi cuenta",
-  "/app/glosario": "Glosario",
   "/app/admin": "Administración",
 };
 
 const SUBTITLES = {
   "/app/aprender": "Cinco etapas y un examen antes de operar",
-  "/app/glosario": "Palabras que aparecen en NextVest, explicadas en simple",
   "/app/admin": "Cuentas de usuarios",
   "/app/cuenta": "Tus datos, tu contraseña y tu perfil de inversor",
 };

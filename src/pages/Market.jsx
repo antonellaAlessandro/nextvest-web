@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { request, getSession } from "../http.js";
-import Term from "../components/Term.jsx";
 import {
   money,
   pct,
@@ -305,7 +304,7 @@ export default function Market() {
                 <div className="mk-nm">
                   <b>{i.ticker}</b>
                   <span className="mk-sub">
-                    {i.type && (<><Term id={i.type.term}>{i.type.label}</Term> · </>)}
+                    {i.type && (<>{i.type.label} · </>)}
                     {i.name}
                   </span>
                 </div>

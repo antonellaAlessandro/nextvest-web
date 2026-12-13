@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { request, getSession } from "../http.js";
-import Term from "../components/Term.jsx";
 import { money, pct, tone, asList, initials, normalizeInstrument, normalizePosition } from "../helpers.js";
 import "./Dashboard.css";
 
@@ -152,7 +151,7 @@ export default function Dashboard() {
       <div className="dash-grid">
         {/* Valor del portafolio */}
         <section className="dash-card dash-total" data-help="valor">
-          <h3>Valor del <Term id="portafolio">portafolio</Term></h3>
+          <h3>Valor del portafolio</h3>
           <div className="dash-amt num">{money(totalValue)}</div>
           {positions.length === 0 ? (
             <div className="dash-delta dash-muted">Todavía no tenés inversiones</div>
@@ -167,7 +166,7 @@ export default function Dashboard() {
         {/* Saldo, o primeros pasos si todavía no hay perfil */}
         {hasProfile ? (
           <section className="dash-card dash-cash" data-help="saldo">
-            <h3><Term id="saldo">Saldo disponible</Term></h3>
+            <h3>Saldo disponible</h3>
             <div className="dash-amt-sm num">{money(balance)}</div>
             {adding ? (
               <form className="dash-form" onSubmit={submitFunds}>
@@ -199,7 +198,7 @@ export default function Dashboard() {
             <h3>Primeros pasos</h3>
             <div className="dash-step">
               <span className="dash-n">1</span>
-              <span className="dash-step-tx">Test de <Term id="perfil">perfil de inversor</Term></span>
+              <span className="dash-step-tx">Test de perfil de inversor</span>
             </div>
             <div className="dash-step off"><span className="dash-n">2</span><span className="dash-step-tx">Cargar saldo</span></div>
             <div className="dash-step off"><span className="dash-n">3</span><span className="dash-step-tx">Primera compra</span></div>
@@ -217,7 +216,7 @@ export default function Dashboard() {
               <div className="dash-nm">
                 <b>{i.ticker}</b>
                 <span className="dash-sub">
-                  {i.type && (<><Term id={i.type.term}>{i.type.label}</Term> · </>)}
+                  {i.type && (<>{i.type.label} · </>)}
                   {i.name}
                 </span>
               </div>
