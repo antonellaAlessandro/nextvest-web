@@ -36,7 +36,10 @@ const NAV = [
   { to: "/app/cuenta", label: "Mi cuenta", icon: "cuenta" },
 ];
 
-const ADMIN_ITEM = { to: "/app/admin", label: "Administración", icon: "admin" };
+const ADMIN_NAV = [
+  { to: "/app/admin", label: "Cuentas", icon: "admin", end: true },
+  { to: "/app/admin/instrumentos", label: "Instrumentos", icon: "mercado" },
+];
 
 const TITLES = {
   "/app/aprender": "Aprender",
@@ -46,11 +49,13 @@ const TITLES = {
   "/app/perfil": "Perfil de inversor",
   "/app/cuenta": "Mi cuenta",
   "/app/admin": "Administración",
+  "/app/admin/instrumentos": "Administración",
 };
 
 const SUBTITLES = {
   "/app/aprender": "Cinco etapas y un examen antes de operar",
   "/app/admin": "Cuentas de usuarios",
+  "/app/admin/instrumentos": "Instrumentos disponibles en el mercado",
   "/app/cuenta": "Tus datos, tu contraseña y tu perfil de inversor",
 };
 
@@ -122,9 +127,9 @@ export default function AppLayout() {
   if (!token || !session) return <Navigate to="/login" replace />;
   if (session.accountStatus !== "ACTIVA") return <Navigate to="/pendiente" replace />;
 
-  const nav = admin ? [ADMIN_ITEM] : NAV;
+  const nav = admin ? ADMIN_NAV : NAV;
   // El admin no opera: solo ve el panel.
-  if (ready && admin && location.pathname.replace(/\/$/, "") !== "/app/admin") {
+  if (ready && admin && !location.pathname.startsWith("/app/admin")) {
     return <Navigate to="/app/admin" replace />;
   }
   const name = displayName(user, session.email);

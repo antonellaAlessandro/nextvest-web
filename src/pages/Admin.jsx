@@ -89,10 +89,11 @@ export default function Admin() {
     setConfirming(null);
     setActionError("");
     setResendMsg("");
-    setCopied(false);
     setDetailLoading(true);
     try {
-      setDetail(await request(`/api/admin/users/${id}`));
+      const d = await request(`/api/admin/users/${id}`);
+      if (!d || typeof d !== "object") throw new Error("El servidor no devolvió el detalle de la cuenta.");
+      setDetail(d);
     } catch (e) {
       setActionError(e.message);
     } finally {

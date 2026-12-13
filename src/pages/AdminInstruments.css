@@ -1,0 +1,116 @@
+.ad-grid.one {
+  grid-template-columns: 1fr;
+}
+
+.ai-head-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ai-ok {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(95, 211, 141, 0.4);
+  background: rgba(95, 211, 141, 0.08);
+  font-size: 14px;
+}
+
+.ai-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+}
+
+.ai-row:last-of-type {
+  border-bottom: 0;
+}
+
+.ai-price {
+  font-size: 14px;
+  text-align: right;
+}
+
+.ai-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-toggle,
+.ai-actions .btn {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.ai-note {
+  margin-top: 14px;
+}
+
+/* Formulario */
+.ai-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.ai-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ai-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-field > span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ai-field input,
+.ai-field select,
+.ai-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0b090c;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+.ai-field textarea {
+  resize: vertical;
+}
+
+.ai-field input:focus,
+.ai-field select:focus,
+.ai-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 760px) {
+  .ai-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .ai-price,
+  .ai-row .ad-tag {
+    display: none;
+  }
+  .ai-two {
+    grid-template-columns: 1fr;
+  }
+}

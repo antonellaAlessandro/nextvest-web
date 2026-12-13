@@ -13,6 +13,7 @@ import Profile from "./pages/Profile.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Activity from "./pages/Activity.jsx";
 import Admin from "./pages/Admin.jsx";
+import AdminInstruments from "./pages/AdminInstruments.jsx";
 import Account from "./pages/Account.jsx";
 import Legal from "./pages/Legal.jsx";
 import Instrument from "./pages/Instrument.jsx";
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="perfil" element={<Profile />} />
         <Route path="cuenta" element={<Account />} />
         <Route path="admin" element={<Admin />} />
+        <Route path="admin/instrumentos" element={<AdminInstruments />} />
       </Route>
 
       <Route path="*" element={<Placeholder title="Página no encontrada" />} />
