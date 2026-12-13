@@ -15,6 +15,11 @@ export default function LearnExam() {
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
 
+  // Cada pregunta y el resultado se leen desde arriba.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [index, result]);
+
   useEffect(() => {
     let alive = true;
     request("/api/learning/exam/questions")
@@ -33,7 +38,7 @@ export default function LearnExam() {
       <div className="lr-card lr-narrow">
         <span className="lr-kicker">TU RESULTADO</span>
         <h2 className="lr-title">
-          {result.passed ? "Aprobaste el examen" : "Todavía no alcanzó"}
+          {result.passed ? "Completaste la ruta" : "Todavía no alcanzó"}
         </h2>
         <p className="lr-score">
           <b className="num">{result.score}</b> de {result.total} · se aprueba con {result.requiredScore}
@@ -41,10 +46,14 @@ export default function LearnExam() {
 
         {result.passed ? (
           <>
-            <p className="lr-muted">Ya podés comprar y vender. Recordá que es una simulación con fondos virtuales.</p>
+            <p className="lr-ready">Ya podés empezar a operar.</p>
+            <p className="lr-muted">
+              Completaste la ruta de aprendizaje: desde ahora Comprar y Vender están habilitados. Recordá que es una
+              simulación con fondos virtuales: nada de lo que hagas usa dinero real.
+            </p>
             <div className="lr-foot">
-              <Link className="btn btn-ghost" to="/app/aprender">Ver mi ruta</Link>
-              <Link className="btn btn-primary" to="/app/mercado">Ir al mercado</Link>
+              <Link className="btn btn-ghost" to="/app/mercado">Ver el mercado</Link>
+              <Link className="btn btn-primary" to="/app">Ir al inicio</Link>
             </div>
           </>
         ) : (
@@ -78,7 +87,7 @@ export default function LearnExam() {
       <div className="lr-card lr-narrow">
         <h3>Ya aprobaste el examen</h3>
         <p className="lr-muted">Comprar y Vender están habilitados.</p>
-        <Link className="btn btn-primary" to="/app/mercado">Ir al mercado</Link>
+        <Link className="btn btn-primary" to="/app">Ir al inicio</Link>
       </div>
     );
   }

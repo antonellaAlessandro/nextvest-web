@@ -2,46 +2,12 @@ import { Fragment, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { request, getSession } from "../http.js";
 import { getStage, STAGES, TOTAL_STAGES } from "../learning/content.js";
+import Visual from "../learning/Visuals.jsx";
 import "./Learn.css";
 
 // Muestra en negrita lo que está entre **
 function Rich({ text }) {
   return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
-}
-
-function QuickQuestion({ quick }) {
-  const [picked, setPicked] = useState(null);
-  const answered = picked !== null;
-  const right = picked === quick.correct;
-
-  return (
-    <section className="lr-card">
-      <span className="lr-kicker">PREGUNTA RÁPIDA</span>
-      <h3 className="lr-q">{quick.question}</h3>
-      <div className="lr-opts">
-        {quick.options.map((o) => {
-          const cls = !answered ? "" : o.id === quick.correct ? " good" : o.id === picked ? " bad" : "";
-          return (
-            <button
-              type="button"
-              key={o.id}
-              className={`lr-opt${cls}`}
-              disabled={answered && right}
-              onClick={() => setPicked(o.id)}
-            >
-              {o.text}
-            </button>
-          );
-        })}
-      </div>
-      {answered && (
-        <p className={`lr-feedback ${right ? "good" : "bad"}`} role="status">
-          <strong>{right ? "Correcto. " : "Todavía no. "}</strong>
-          {right ? quick.explanation : "Releé la etapa y probá con otra opción."}
-        </p>
-      )}
-    </section>
-  );
 }
 
 export default function LearnStage() {
@@ -52,6 +18,11 @@ export default function LearnStage() {
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  // Cada etapa empieza arriba de todo, aunque la anterior se haya leído hasta el final.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [n]);
 
   // Al entrar a una etapa se vuelve a leer el estado de la ruta (por ejemplo, al volver del test de perfil).
   useEffect(() => {
@@ -111,11 +82,12 @@ export default function LearnStage() {
       {stage.previously && <p className="lr-prev">{stage.previously}</p>}
 
       <article className="lr-card">
-        <p className="lr-intro">{stage.intro}</p>
+        <p className="lr-intro"><Rich text={stage.intro} /></p>
         {stage.sections.map((s) => (
           <div key={s.title} className="lr-sec">
             <h3>{s.title}</h3>
             {s.text && <p><Rich text={s.text} /></p>}
+            {s.visual && <Visual id={s.visual} />}
             {s.items && (
               <ul>
                 {s.items.map((it) => (
@@ -145,8 +117,6 @@ export default function LearnStage() {
         </section>
       )}
 
-      {stage.quick && <QuickQuestion key={stage.n} quick={stage.quick} />}
-
       {stage.next && (
         <section className="lr-next">
           <span className="lr-kicker">LO QUE SIGUE</span>
@@ -172,8 +142,8 @@ export default function LearnStage() {
           </Link>
         ) : needsTest ? (
           <div className="lr-test">
-            <span>Para completar esta etapa, hacé el test de perfil de inversor.</span>
-            <Link className="btn btn-primary" to="/app/perfil">Hacer el test de perfil</Link>
+            <span>Falta tu test de perfil.</span>
+            <Link className="btn btn-primary" to="/app/perfil">Hacer el test</Link>
           </div>
         ) : (
           <button type="button" className="btn btn-primary" disabled={saving} onClick={complete}>
@@ -181,6 +151,8 @@ export default function LearnStage() {
           </button>
         )}
       </footer>
+
+      <p className="lr-disc">Contenido educativo. No es una recomendación de inversión.</p>
     </div>
   );
 }

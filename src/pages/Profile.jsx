@@ -71,7 +71,7 @@ function formatDate(iso) {
 }
 
 export default function Profile() {
-  const { profile, reloadProfile } = useOutletContext();
+  const { profile, reloadProfile, learning, reloadLearning } = useOutletContext();
   const userId = getSession()?.id;
 
   const [stage, setStage] = useState(profile ? "summary" : "quiz"); // summary | quiz | result
@@ -80,6 +80,7 @@ export default function Profile() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [resultType, setResultType] = useState(null);
+  const [goStage4, setGoStage4] = useState(false);
 
   const last = index === QUESTIONS.length - 1;
   const current = QUESTIONS[index];
@@ -108,6 +109,19 @@ export default function Profile() {
       });
       setResultType(res?.type ?? null);
       await reloadProfile();
+
+      // Si el test se hace dentro de la ruta de aprendizaje, la etapa 3 se completa sola
+      // y el resultado lleva directo a la etapa 4.
+      const done = learning?.completedStages ?? [];
+      if (learning && !learning.enabled && done.includes(2) && !done.includes(3)) {
+        try {
+          await request(`/api/learning/user/${userId}/stages/3/complete`, { method: "POST" });
+          await reloadLearning();
+          setGoStage4(true);
+        } catch {
+          setGoStage4(false);
+        }
+      }
       setStage("result");
     } catch (e) {
       setError(e.message);
@@ -147,10 +161,18 @@ export default function Profile() {
         <p className="pf-kicker">Tu resultado</p>
         <h2 className="pf-title">Perfil {info ? info.title.toLowerCase() : "definido"}</h2>
         {info && <p className="pf-text">{info.text}</p>}
-        <p className="pf-meta">Podés repetir el test cuando quieras.</p>
+        <p className="pf-meta">
+          {goStage4 ? "Etapa 3 completa." : "Podés repetir el test cuando quieras."}
+        </p>
         <div className="pf-actions">
-          <Link to="/app" className="btn btn-primary">Ir al inicio</Link>
-          <Link to="/app/mercado" className="btn btn-ghost">Ver el mercado</Link>
+          {goStage4 ? (
+            <Link to="/app/aprender/etapa/4" className="btn btn-primary">Continuar con la etapa 4</Link>
+          ) : (
+            <>
+              <Link to="/app" className="btn btn-primary">Ir al inicio</Link>
+              <Link to="/app/mercado" className="btn btn-ghost">Ver el mercado</Link>
+            </>
+          )}
         </div>
       </div>
     );

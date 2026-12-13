@@ -33,7 +33,7 @@ export default function Learn() {
   const failedBefore = learning.attempts > 0 && !learning.examPassed;
 
   let cta;
-  if (learning.enabled) cta = { to: "/app/mercado", label: "Ir al mercado" };
+  if (learning.enabled) cta = { to: "/app", label: "Ir al inicio" };
   else if (allDone) cta = { to: "/app/aprender/examen", label: "Rendir el examen" };
   else cta = { to: `/app/aprender/etapa/${nextStage.n}`, label: count === 0 ? "Empezar la etapa 1" : `Continuar con la etapa ${nextStage.n}` };
 

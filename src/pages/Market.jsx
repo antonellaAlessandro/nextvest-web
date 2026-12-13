@@ -269,7 +269,6 @@ export default function Market() {
       {locked && (
         <div className="mk-lock" role="status">
           <b>Operar todavía está bloqueado</b>
-          <span>Completá la ruta de aprendizaje y aprobá el examen para habilitar Comprar y Vender.</span>
           <Link className="btn btn-primary" to="/app/aprender">Ir a mi ruta</Link>
         </div>
       )}
