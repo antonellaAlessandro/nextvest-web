@@ -1,5 +1,5 @@
 // Gráficos y elementos visuales de la ruta de aprendizaje.
-// Todos usan los números de ejemplo del texto (los de Valen) y los colores de la app.
+// Todos usan los números de ejemplo del texto (los de Delfi) y los colores de la app.
 
 const money = (n) => "$ " + Math.round(n).toLocaleString("es-AR");
 
@@ -27,7 +27,7 @@ function Bar({ name, value, max, tone = "" }) {
 
 function Hormiga() {
   return (
-    <Frame label="Gastos de una semana de Valen" caption="Ejemplo de Valen: en una semana, $ 5.000. En un mes, casi $ 20.000.">
+    <Frame label="Gastos de una semana de Delfi" caption="Ejemplo de Delfi: en una semana, $ 5.000. En un mes, casi $ 20.000.">
       <Bar name="Delivery" value={2000} max={2000} />
       <Bar name="Kiosco" value={1500} max={2000} />
       <Bar name="Viajes en app" value={1500} max={2000} />
@@ -54,14 +54,14 @@ function Cuotas() {
 
 function Separar() {
   return (
-    <Frame label="Reparto de $ 100.000" caption="Primero se separa el ahorro y después se gasta lo que queda.">
-      <div className="lv-split" role="img" aria-label="30 por ciento ahorro, 70 por ciento para gastar">
-        <span className="lv-seg a" style={{ width: "30%" }}>Ahorro</span>
-        <span className="lv-seg b" style={{ width: "70%" }}>Para gastar</span>
+    <Frame label="Reparto de $ 100.000" caption="Se separa primero el 10 % y después se gasta lo que queda.">
+      <div className="lv-split" role="img" aria-label="10 por ciento ahorro, 90 por ciento para gastar">
+        <span className="lv-seg a" style={{ width: "10%" }}>Ahorro</span>
+        <span className="lv-seg b" style={{ width: "90%" }}>Para gastar</span>
       </div>
       <div className="lv-split-vals">
-        <b className="num">{money(30000)}</b>
-        <b className="num">{money(70000)}</b>
+        <b className="num">{money(10000)}</b>
+        <b className="num">{money(90000)}</b>
       </div>
     </Frame>
   );
@@ -69,38 +69,38 @@ function Separar() {
 
 function Inflacion() {
   return (
-    <Frame label="Cuánto cuesta lo mismo hoy y en un año" caption="Ejemplo inventado con una inflación del 10 % anual.">
-      <Bar name="Hoy" value={30000} max={33000} />
-      <Bar name="En un año" value={33000} max={33000} tone="warn" />
+    <Frame label="Cuánto cuesta lo mismo hoy y en un año" caption="Ejemplo con una inflación del 10 % anual.">
+      <Bar name="Hoy" value={10000} max={11000} />
+      <Bar name="En un año" value={11000} max={11000} tone="warn" />
       <div className="lv-total">
         <span>Para comprar lo mismo faltan</span>
-        <b className="num lv-down">{money(3000)}</b>
+        <b className="num lv-down">{money(1000)}</b>
       </div>
     </Frame>
   );
 }
 
-// Interés simple contra compuesto: $ 30.000 al 15 % anual durante 10 años.
+// Interés simple contra compuesto: $ 10.000 al 15 % anual durante 10 años.
 function Compuesto() {
   const years = Array.from({ length: 11 }, (_, i) => i);
-  const simple = years.map((t) => 30000 + 4500 * t);
-  const comp = years.map((t) => 30000 * 1.15 ** t);
+  const simple = years.map((t) => 10000 + 1500 * t);
+  const comp = years.map((t) => 10000 * 1.15 ** t);
   const W = 420;
   const H = 210;
   const L = 14;
   const R = 14;
   const T = 16;
   const B = 34;
-  const max = 125000;
+  const max = 45000;
   const x = (t) => L + (t / 10) * (W - L - R);
   const y = (v) => T + (1 - v / max) * (H - T - B);
   const line = (arr) => arr.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   const area = `${line(comp)} L${x(10)},${y(0)} L${x(0)},${y(0)} Z`;
 
   return (
-    <Frame label="Interés simple contra interés compuesto durante 10 años" caption="$ 30.000 al 15 % anual. Ejemplo inventado.">
-      <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg" role="img" aria-label="Gráfico de dos líneas: el interés compuesto crece más rápido que el simple">
-        {[0, 40000, 80000, 120000].map((g) => (
+    <Frame label="Interés simple contra interés compuesto durante 10 años" caption="$ 10.000 al 15 % anual. Ejemplo.">
+      <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg small" role="img" aria-label="Gráfico de dos líneas: el interés compuesto crece más rápido que el simple">
+        {[0, 15000, 30000, 45000].map((g) => (
           <line key={g} x1={L} x2={W - R} y1={y(g)} y2={y(g)} className="lv-grid" />
         ))}
         <path d={area} className="lv-area" />
@@ -109,7 +109,7 @@ function Compuesto() {
         <circle cx={x(10)} cy={y(comp[10])} r="4" className="lv-dot main" />
         <circle cx={x(10)} cy={y(simple[10])} r="4" className="lv-dot muted" />
         <text x={x(10) - 8} y={y(comp[10]) - 9} textAnchor="end" className="lv-t strong sm">Compuesto {money(comp[10])}</text>
-        <text x={x(10) - 8} y={y(simple[10]) + 36} textAnchor="end" className="lv-t sm">Simple {money(simple[10])}</text>
+        <text x={x(10) - 8} y={y(simple[10]) + 29} textAnchor="end" className="lv-t sm">Simple {money(simple[10])}</text>
         <text x={L} y={H - 12} className="lv-t">Hoy</text>
         <text x={x(5)} y={H - 12} textAnchor="middle" className="lv-t">5 años</text>
         <text x={W - R} y={H - 12} textAnchor="end" className="lv-t">10 años</text>
@@ -122,12 +122,12 @@ function Compuesto() {
   );
 }
 
-// Un camino con subas y bajas: $ 30.000, $ 27.000 y $ 31.000.
+// Un camino con subas y bajas: $ 10.000, $ 9.000 y $ 10.300.
 function Riesgo() {
   const pts = [
-    { l: "Hoy", v: 30000 },
-    { l: "Mes 1", v: 27000 },
-    { l: "Mes 2", v: 31000 },
+    { l: "Hoy", v: 10000 },
+    { l: "Mes 1", v: 9000 },
+    { l: "Mes 2", v: 10300 },
   ];
   const W = 420;
   const H = 190;
@@ -135,21 +135,21 @@ function Riesgo() {
   const R = 40;
   const T = 30;
   const B = 34;
-  const min = 25000;
-  const max = 33000;
+  const min = 8500;
+  const max = 10800;
   const x = (i) => L + (i / 2) * (W - L - R);
   const y = (v) => T + (1 - (v - min) / (max - min)) * (H - T - B);
   const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.v)}`).join(" ");
 
   return (
-    <Frame label="Una inversión que baja y se recupera" caption="Ejemplo inventado. Si Valen necesitara la plata en el mes 1, habría perdido $ 3.000.">
-      <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg" role="img" aria-label="Línea que baja de 30.000 a 27.000 y sube a 31.000">
-        <line x1={L} x2={W - R} y1={y(30000)} y2={y(30000)} className="lv-grid dash" />
+    <Frame label="Una inversión que baja y se recupera" caption="Ejemplo. Si Delfi necesitara el dinero en el mes 1, habría perdido $ 1.000.">
+      <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg" role="img" aria-label="Línea que baja de 10.000 a 9.000 y sube a 10.300">
+        <line x1={L} x2={W - R} y1={y(10000)} y2={y(10000)} className="lv-grid dash" />
         <path d={d} className="lv-line main" />
         {pts.map((p, i) => (
           <g key={p.l}>
-            <circle cx={x(i)} cy={y(p.v)} r="4.5" className={`lv-dot ${p.v < 30000 ? "down" : "main"}`} />
-            <text x={x(i)} y={y(p.v) + (p.v < 30000 ? 20 : -11)} textAnchor="middle" className="lv-t strong">{money(p.v)}</text>
+            <circle cx={x(i)} cy={y(p.v)} r="4.5" className={`lv-dot ${p.v < 10000 ? "down" : "main"}`} />
+            <text x={x(i)} y={y(p.v) + (p.v < 10000 ? 20 : -11)} textAnchor="middle" className="lv-t strong">{money(p.v)}</text>
             <text x={x(i)} y={H - 10} textAnchor="middle" className="lv-t">{p.l}</text>
           </g>
         ))}
@@ -160,23 +160,23 @@ function Riesgo() {
 
 function Diversificar() {
   return (
-    <Frame label="Todo en uno contra repartido" caption="Ejemplo inventado: en los dos casos una inversión baja un 20 %.">
+    <Frame label="Todo en uno contra repartido" caption="Ejemplo: en los dos casos, una inversión baja un 20 %.">
       <div className="lv-two">
         <div className="lv-panel">
           <h4>Todo en una sola</h4>
-          <div className="lv-blocks"><span className="lv-block lg bad">{money(30000)}</span></div>
+          <div className="lv-blocks"><span className="lv-block lg bad">{money(10000)}</span></div>
           <p>Esa inversión baja 20 %.</p>
-          <p className="lv-res">Te quedan <b className="num">{money(24000)}</b> <em className="lv-down">(− {money(6000)})</em></p>
+          <p className="lv-res">Te quedan <b className="num">{money(8000)}</b> <em className="lv-down">(− {money(2000)})</em></p>
         </div>
         <div className="lv-panel">
           <h4>Repartido en tres</h4>
           <div className="lv-blocks">
-            <span className="lv-block bad">{money(10000)}</span>
-            <span className="lv-block">{money(10000)}</span>
-            <span className="lv-block">{money(10000)}</span>
+            <span className="lv-block bad">{money(5000)}</span>
+            <span className="lv-block">{money(3000)}</span>
+            <span className="lv-block">{money(2000)}</span>
           </div>
-          <p>Una baja 20 %, las otras no.</p>
-          <p className="lv-res">Te quedan <b className="num">{money(28000)}</b> <em className="lv-down">(− {money(2000)})</em></p>
+          <p>La de {money(5000)} baja 20 %, las otras no.</p>
+          <p className="lv-res">Te quedan <b className="num">{money(9000)}</b> <em className="lv-down">(− {money(1000)})</em></p>
         </div>
       </div>
     </Frame>
@@ -273,18 +273,18 @@ function Variacion() {
 
 function Portafolio() {
   const parts = [
-    { name: "FCI", v: 12000, cls: "c1" },
-    { name: "CEDEAR", v: 10500, cls: "c2" },
-    { name: "Acción", v: 7500, cls: "c3" },
+    { name: "FCI", v: 4000, cls: "c1" },
+    { name: "CEDEAR", v: 3500, cls: "c2" },
+    { name: "Acción", v: 2500, cls: "c3" },
   ];
   const total = parts.reduce((s, p) => s + p.v, 0);
   const r = 42;
   const C = 2 * Math.PI * r;
   let offset = 0;
   return (
-    <Frame label="Portafolio de Valen" caption="Ejemplo inventado, no es una recomendación.">
+    <Frame label="Portafolio de Delfi" caption="Ejemplo ilustrativo, no es una recomendación.">
       <div className="lv-donut-wrap">
-        <svg viewBox="0 0 120 120" className="lv-donut" role="img" aria-label="Gráfico circular del portafolio de Valen">
+        <svg viewBox="0 0 120 120" className="lv-donut" role="img" aria-label="Gráfico circular del portafolio de Delfi">
           <g transform="rotate(-90 60 60)">
             {parts.map((p) => {
               const len = (p.v / total) * C;
