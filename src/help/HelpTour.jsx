@@ -30,15 +30,25 @@ export default function HelpTour({ screen }) {
   useEffect(() => {
     if (!step) return undefined;
     const el = document.querySelector(selector(step.id));
+    let timer;
     if (el) {
       el.classList.add("help-hl");
-      el.scrollIntoView({ block: "center" });
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
       // Si el elemento queda en la mitad de abajo, la tarjeta pasa arriba para no taparlo.
-      const r = el.getBoundingClientRect();
-      setAtTop(r.top + r.height / 2 > window.innerHeight * 0.55);
+      // Se mide cuando termina el desplazamiento suave.
+      const place = () => {
+        const r = el.getBoundingClientRect();
+        setAtTop(r.top + r.height / 2 > window.innerHeight * 0.55);
+      };
+      if (calm) place();
+      else timer = window.setTimeout(place, 450);
     }
     nextRef.current?.focus({ preventScroll: true });
-    return () => el?.classList.remove("help-hl");
+    return () => {
+      window.clearTimeout(timer);
+      el?.classList.remove("help-hl");
+    };
   }, [step]);
 
   // Escape cierra la guía.
@@ -73,8 +83,10 @@ export default function HelpTour({ screen }) {
               ×
             </button>
           </div>
-          <h2>{step.title}</h2>
-          <p>{step.body}</p>
+          <div className="help-body" key={index}>
+            <h2>{step.title}</h2>
+            <p>{step.body}</p>
+          </div>
           <div className="help-foot">
             <button type="button" className="help-skip" onClick={close}>
               Omitir

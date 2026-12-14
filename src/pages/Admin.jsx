@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, useOutletContext } from "react-router-dom";
 import { request, getSession } from "../http.js";
-import { initials } from "../helpers.js";
+import { initials, money } from "../helpers.js";
 import "./Admin.css";
 
 const STATUS = {
@@ -67,6 +67,8 @@ export default function Admin() {
   const [actionError, setActionError] = useState("");
   const [resending, setResending] = useState(false);
   const [resendMsg, setResendMsg] = useState("");
+  const [simulating, setSimulating] = useState(false);
+  const [simMsg, setSimMsg] = useState("");
 
 
   useEffect(() => {
@@ -86,6 +88,7 @@ export default function Admin() {
   async function select(id) {
     setSelectedId(id);
     setDetail(null);
+    setSimMsg("");
     setConfirming(null);
     setActionError("");
     setResendMsg("");
@@ -116,6 +119,21 @@ export default function Admin() {
       setActionError(e.message);
     } finally {
       setSaving(false);
+    }
+  }
+
+  // Solo para la demo: suma el saldo mensual a la cuenta como si hubiera empezado un mes nuevo.
+  async function simulateMonth() {
+    setSimulating(true);
+    setActionError("");
+    setSimMsg("");
+    try {
+      const res = await request(`/api/admin/wallets/user/${selectedId}/simulate-new-month`, { method: "POST" });
+      setSimMsg(`Se sumaron ${money(res.added)}. El saldo disponible ahora es ${money(res.balance)}.`);
+    } catch (e) {
+      setActionError(e.message);
+    } finally {
+      setSimulating(false);
     }
   }
 
@@ -277,6 +295,21 @@ export default function Admin() {
                         {resendMsg && <p className="ad-muted" role="status">{resendMsg}</p>}
                       </>
                     )}
+                  </div>
+                )}
+
+                {detail.accountStatus === "ACTIVA" && !isSelf && (
+                  <div className="ad-link">
+                    <h4>Saldo mensual</h4>
+                    <p className="ad-muted">
+                      Cada mes se suman $ 500.000 al saldo de las cuentas activas. Para mostrarlo en la demo, simulá que empezó un mes nuevo.
+                    </p>
+                    <div className="ad-actions">
+                      <button type="button" className="btn btn-ghost" disabled={simulating} onClick={simulateMonth}>
+                        {simulating ? "Sumando…" : "Simular nuevo mes"}
+                      </button>
+                    </div>
+                    {simMsg && <p className="ad-muted" role="status">{simMsg}</p>}
                   </div>
                 )}
 

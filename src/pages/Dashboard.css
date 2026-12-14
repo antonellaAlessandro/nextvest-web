@@ -470,3 +470,18 @@ a.dash-act.buy:hover {
 .dash-cash .dash-form-error {
   text-align: left;
 }
+/* Nota bajo el saldo (reemplaza al botón de cargar saldo) */
+.dash-cash .dash-cash-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+/* Saldo sin el texto de abajo: tarjeta más baja, que se ajusta a su contenido */
+.dash-cash {
+  min-height: 0;
+  align-self: start;
+  padding-bottom: 20px;
+}

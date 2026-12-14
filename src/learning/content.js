@@ -30,7 +30,7 @@ export const STAGES = [
       },
     ],
     nextvest:
-      "Tu **saldo virtual** es plata para practicar: no se gasta ni se puede perder dinero real. Aun así, conviene tratarlo como si fuera tuyo: decidir cuánto asignar a cada compra es el mismo hábito que ahorrar. Además, en las pantallas de la app vas a ver arriba a la derecha un botón **?**: tocalo y te explica, paso a paso, cada parte de lo que estás viendo.",
+      "Tu **saldo virtual** arranca en $ 500.000 y cada mes se suman otros $ 500.000, como una mesada: es plata para practicar, no se gasta ni se puede perder dinero real. Aun así, conviene tratarlo como si fuera tuyo: decidir cuánto asignar a cada compra es el mismo hábito que ahorrar. Además, en las pantallas de la app vas a ver arriba a la derecha un botón **?**: tocalo y te explica, paso a paso, cada parte de lo que estás viendo.",
     takeaways: [
       "Los gastos chicos y repetidos también suman.",
       "Antes de comprar a cuotas, mirá cuánto pagás en total.",

@@ -112,16 +112,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const [adding, setAdding] = useState(false);
-  const [amount, setAmount] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [addError, setAddError] = useState("");
-
   const hasProfile = Boolean(profile);
-
-  async function loadWallet() {
-    setWallet(await request(`/api/wallets/user/${userId}`));
-  }
 
   useEffect(() => {
     let alive = true;
@@ -154,27 +145,6 @@ export default function Dashboard() {
   const totalGain = totalCost > 0 ? totalValue - totalCost : null;
   const totalPct = totalCost > 0 ? (totalGain / totalCost) * 100 : null;
 
-  async function submitFunds(e) {
-    e.preventDefault();
-    const value = Number(String(amount).replace(",", "."));
-    if (!value || value <= 0) {
-      setAddError("Ingresá un monto mayor a cero.");
-      return;
-    }
-    setSaving(true);
-    setAddError("");
-    try {
-      await request(`/api/wallets/user/${userId}/add`, { method: "POST", body: value });
-      await loadWallet();
-      setAmount("");
-      setAdding(false);
-    } catch (err) {
-      setAddError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  }
-
   if (loading) return <p className="dash-muted">Cargando…</p>;
 
   const shownMarket = market.slice(0, 3);
@@ -205,30 +175,6 @@ export default function Dashboard() {
           <section className="dash-card dash-cash" data-help="saldo">
             <h3>Saldo disponible</h3>
             <div className="dash-amt-sm num">{money(balance)}</div>
-            {adding ? (
-              <form className="dash-form" onSubmit={submitFunds}>
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="Monto"
-                  aria-label="Monto a cargar"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  autoFocus
-                />
-                <button type="submit" className="btn btn-primary dash-sm" disabled={saving}>
-                  {saving ? "Cargando…" : "Confirmar"}
-                </button>
-                <button type="button" className="btn btn-ghost dash-sm" onClick={() => { setAdding(false); setAddError(""); }}>
-                  Cancelar
-                </button>
-              </form>
-            ) : (
-              <button type="button" className="btn btn-primary dash-cta" onClick={() => setAdding(true)}>
-                Cargar saldo
-              </button>
-            )}
-            {addError && <div className="dash-form-error" role="alert">{addError}</div>}
           </section>
         ) : (
           <section className="dash-card dash-steps">
@@ -237,8 +183,7 @@ export default function Dashboard() {
               <span className="dash-n">1</span>
               <span className="dash-step-tx">Test de perfil de inversor</span>
             </div>
-            <div className="dash-step off"><span className="dash-n">2</span><span className="dash-step-tx">Cargar saldo</span></div>
-            <div className="dash-step off"><span className="dash-n">3</span><span className="dash-step-tx">Primera compra</span></div>
+            <div className="dash-step off"><span className="dash-n">2</span><span className="dash-step-tx">Primera compra</span></div>
             <Link to="/app/perfil" className="btn btn-primary dash-start">Hacer el test</Link>
           </section>
         )}

@@ -12,7 +12,7 @@ export const HELP = {
     {
       id: "saldo",
       title: "Saldo disponible",
-      body: "Es dinero virtual para practicar. Baja cuando comprás y sube cuando vendés. Podés cargar más con el botón.",
+      body: "Es dinero virtual para practicar. Empezás con $ 500.000 y cada mes se suman otros $ 500.000, como una mesada. Baja cuando comprás y sube cuando vendés, así que conviene decidir cuánto asignar a cada compra.",
     },
     {
       id: "mercado",

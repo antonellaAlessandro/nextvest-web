@@ -14,16 +14,23 @@
   position: relative; z-index: 900;
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62), 0 0 0 2px var(--accent);
   border-radius: 18px;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.45s ease;
 }
 
 .help-card {
-  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1000;
+  position: fixed; left: 50%; top: 28px; z-index: 1000;
+  /* Abajo por defecto; con .at-top sube. Se mueve con transform para poder animarlo. */
+  transform: translate(-50%, calc(100vh - 100% - 56px));
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: help-in 0.35s ease both;
   width: calc(100% - 48px); max-width: 520px; box-sizing: border-box; padding: 22px 26px;
   border-radius: 22px; background: #130f15; border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-.help-card.at-top { top: 28px; bottom: auto; }
+.help-card.at-top { transform: translate(-50%, 0); }
+.help-body { animation: help-fade 0.4s ease both; }
+@keyframes help-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes help-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .help-top { display: flex; align-items: center; justify-content: space-between; }
 .help-kicker { font-size: 12px; letter-spacing: 1px; color: var(--accent); }
 .help-x { width: 44px; height: 44px; margin: -10px -12px 0 0; border: 0; background: transparent; color: var(--text-muted); font-size: 26px; cursor: pointer; }
@@ -34,4 +41,7 @@
 .help-nav { display: flex; gap: 8px; }
 .help-nav .btn { min-height: 46px; }
 
-@media (prefers-reduced-motion: reduce) { .help-hl { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .help-hl, .help-card { transition: none; animation: none; }
+  .help-body { animation: none; }
+}

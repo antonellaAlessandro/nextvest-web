@@ -63,7 +63,7 @@ const STEPS = [
   { title: "Te registrás", text: "Cargás tus datos y los de un representante legal." },
   { title: "Autorizan tu cuenta", text: "Un representante la aprueba antes de que puedas operar." },
   { title: "Hacés el test de perfil", text: "Un cuestionario corto define qué instrumentos te corresponden." },
-  { title: "Empezás a operar", text: "Cargás saldo virtual, comprás, vendés y seguís tu portafolio." },
+  { title: "Empezás a operar", text: "Empezás con $ 500.000 de saldo virtual y cada mes se suman otros $ 500.000: comprás, vendés y seguís tu portafolio." },
 ];
 
 const GUARDIAN_POINTS = [
