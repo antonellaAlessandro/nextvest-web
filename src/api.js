@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8081";
+// En producción la dirección del backend viene de VITE_API_URL (se carga en Vercel/Netlify). Local: localhost:8081.
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8081").replace(/\/+$/, "");
 
 export function getToken() {
   return localStorage.getItem("token");

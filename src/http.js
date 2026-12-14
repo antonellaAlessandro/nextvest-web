@@ -1,7 +1,8 @@
 // Cliente HTTP mínimo para la zona privada.
 // Usa el mismo token y la misma sesión que ya guarda el login.
 
-export const API_URL = "http://localhost:8081";
+// En producción la dirección del backend viene de VITE_API_URL (se carga en Vercel/Netlify). Local: localhost:8081.
+export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8081").replace(/\/+$/, "");
 
 export function getSession() {
   try {
