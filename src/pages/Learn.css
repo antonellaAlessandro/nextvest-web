@@ -233,3 +233,5 @@
   .lv-row { grid-template-columns: 78px 1fr auto; gap: 8px; }
   .lv-two { grid-template-columns: 1fr; }
 }
+
+.lr-title.lr-exam-title { margin: 0 0 16px; font-size: 22px; }

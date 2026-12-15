@@ -130,6 +130,7 @@ export default function LearnExam() {
 
   return (
     <div className="lr-card lr-narrow">
+      <h2 className="lr-title lr-exam-title">Examen final</h2>
       <div className="lr-steps" aria-hidden="true">
         {questions.map((q, i) => (
           <span key={q.number} className={i <= index ? "on" : ""} />

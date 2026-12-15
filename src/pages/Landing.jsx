@@ -55,21 +55,20 @@ const DIFFERENCES = [
     title: "Un chat que conoce tu portafolio",
     text: "Un asistente adaptado a tus posiciones para que aprendas de tu propia experiencia, no de ejemplos genéricos.",
     icon: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
-    soon: true,
   },
 ];
 
 const STEPS = [
   { title: "Te registrás", text: "Cargás tus datos y los de un representante legal." },
   { title: "Autorizan tu cuenta", text: "Un representante la aprueba antes de que puedas operar." },
-  { title: "Hacés el test de perfil", text: "Un cuestionario corto define qué instrumentos te corresponden." },
+  { title: "Completás tu ruta de aprendizaje", text: "Cinco etapas con el test de perfil, que define qué instrumentos te corresponden, y un examen corto." },
   { title: "Empezás a operar", text: "Empezás con $ 500.000 de saldo virtual y cada mes se suman otros $ 500.000: comprás, vendés y seguís tu portafolio." },
 ];
 
 const GUARDIAN_POINTS = [
   { title: "No se opera con dinero real", text: "Todos los fondos son virtuales. No hay riesgo económico." },
   { title: "La cuenta necesita tu autorización", text: "Sin la aprobación de un representante legal, el chico no puede operar." },
-  { title: "Resumen semanal de la actividad", text: "Un mail con las operaciones de la semana.", soon: true },
+  { title: "Resumen semanal de la actividad", text: "Un mail con las operaciones de la semana." },
 ];
 
 const lerp = (a, b, t) => a + (b - a) * t;

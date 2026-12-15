@@ -110,6 +110,11 @@ export default function Instrument() {
   const { slug } = useParams();
   const info = INSTRUMENT_INFO[slug];
 
+  // Al pasar de un instrumento a otro, la página empieza desde arriba.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
   return (
     <div className="ins">
       <header className="ins-top">

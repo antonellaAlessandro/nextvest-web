@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../../nextvest-springboot"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}

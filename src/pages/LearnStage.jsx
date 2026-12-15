@@ -142,7 +142,6 @@ export default function LearnStage() {
           </Link>
         ) : needsTest ? (
           <div className="lr-test">
-            <span>Falta tu test de perfil.</span>
             <Link className="btn btn-primary" to="/app/perfil">Hacer el test</Link>
           </div>
         ) : (
