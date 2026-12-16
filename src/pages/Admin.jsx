@@ -69,6 +69,8 @@ export default function Admin() {
   const [resendMsg, setResendMsg] = useState("");
   const [simulating, setSimulating] = useState(false);
   const [simMsg, setSimMsg] = useState("");
+  const [sendingSummary, setSendingSummary] = useState(false);
+  const [summaryMsg, setSummaryMsg] = useState("");
 
 
   useEffect(() => {
@@ -89,6 +91,7 @@ export default function Admin() {
     setSelectedId(id);
     setDetail(null);
     setSimMsg("");
+    setSummaryMsg("");
     setConfirming(null);
     setActionError("");
     setResendMsg("");
@@ -134,6 +137,21 @@ export default function Admin() {
       setActionError(e.message);
     } finally {
       setSimulating(false);
+    }
+  }
+
+  // Para la demo: envía ahora el resumen semanal de este chico a su representante, sin esperar al viernes.
+  async function sendSummary() {
+    setSendingSummary(true);
+    setActionError("");
+    setSummaryMsg("");
+    try {
+      const res = await request(`/api/admin/weekly-summary/user/${selectedId}`, { method: "POST" });
+      setSummaryMsg(`Resumen enviado a ${res.sentTo}.`);
+    } catch (e) {
+      setActionError(e.message);
+    } finally {
+      setSendingSummary(false);
     }
   }
 
@@ -310,6 +328,21 @@ export default function Admin() {
                       </button>
                     </div>
                     {simMsg && <p className="ad-muted" role="status">{simMsg}</p>}
+                  </div>
+                )}
+
+                {detail.accountStatus === "ACTIVA" && !isSelf && (
+                  <div className="ad-link">
+                    <h4>Resumen semanal</h4>
+                    <p className="ad-muted">
+                      Cada viernes el representante recibe un resumen con la actividad y el portafolio. Para mostrarlo en la demo, enviá ahora el de este chico.
+                    </p>
+                    <div className="ad-actions">
+                      <button type="button" className="btn btn-ghost" disabled={sendingSummary} onClick={sendSummary}>
+                        {sendingSummary ? "Enviando…" : "Enviar resumen al representante"}
+                      </button>
+                    </div>
+                    {summaryMsg && <p className="ad-muted" role="status">{summaryMsg}</p>}
                   </div>
                 )}
 
