@@ -14,9 +14,12 @@ const fmtShort = (iso) => {
   const [, m, d] = iso.split("-");
   return `${Number(d)} ${MONTHS[Number(m) - 1]}`;
 };
-const compact = (v) => {
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 1 })} M`;
-  if (v >= 1e3) return `${Math.round(v / 1e3)} k`;
+// El formato depende de la diferencia entre etiquetas: si el gráfico casi no varía,
+// se muestra el número entero para que las etiquetas no salgan repetidas ("147 k", "147 k").
+const compact = (v, step = Infinity) => {
+  if (step < 1e3) return Math.round(v).toLocaleString("es-AR");
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("es-AR", { maximumFractionDigits: step < 1e5 ? 2 : 1 })} M`;
+  if (v >= 1e3) return `${(v / 1e3).toLocaleString("es-AR", { maximumFractionDigits: step < 1e3 * 10 ? 1 : 0 })} k`;
   return String(Math.round(v));
 };
 
@@ -44,11 +47,13 @@ function EvolutionChart({ points }) {
     ]);
     const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
     const area = `${d} L${xy[n - 1][0]} ${H - bot} L${xy[0][0]} ${H - bot} Z`;
+    const step = (max - min) / 4;
     const yLabels = [0, 1, 2, 3, 4].map((k) => ({
       y: top + (k * (H - top - bot)) / 4,
-      text: compact(max - (k * (max - min)) / 4),
+      text: compact(max - k * step, step),
     }));
-    const xIdx = [0, Math.floor((n - 1) / 2), n - 1];
+    // Primer, del medio y último punto, sin repetir (con 2 puntos quedan solo el primero y el último).
+    const xIdx = [...new Set([0, Math.floor((n - 1) / 2), n - 1])];
     return { xy, d, area, yLabels, xIdx };
   }, [points, n]);
 
@@ -82,7 +87,7 @@ function EvolutionChart({ points }) {
         <span key={l.y} className="dash-ylab num" style={{ top: `${(l.y / H) * 100}%` }}>{l.text}</span>
       ))}
       {g.xIdx.map((i, k) => (
-        <span key={i} className={`dash-xlab num x${k}`} style={{ left: `${(g.xy[i][0] / W) * 100}%` }}>
+        <span key={i} className={`dash-xlab num ${k === 0 ? "x0" : k === g.xIdx.length - 1 ? "x2" : "x1"}`} style={{ left: `${(g.xy[i][0] / W) * 100}%` }}>
           {fmtShort(points[i].date)}
         </span>
       ))}

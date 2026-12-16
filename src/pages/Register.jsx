@@ -34,10 +34,11 @@ export default function Register() {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1); // 1 = datos del usuario, 2 = representante legal
 
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
-  function validate() {
+  function validateUser() {
     if (!form.name.trim() || !form.lastName.trim()) return "Completá el nombre y el apellido.";
     if (!/^\d{7,8}$/.test(form.dni.trim())) return "El DNI tiene que tener 7 u 8 números, sin puntos.";
     const age = ageFrom(form.birthDate);
@@ -46,6 +47,10 @@ export default function Register() {
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) return "Ingresá un correo electrónico válido.";
     if (form.password.length < 8) return "La contraseña tiene que tener al menos 8 caracteres.";
     if (form.password !== form.confirm) return "Las contraseñas no coinciden.";
+    return "";
+  }
+
+  function validateRep() {
     if (!form.repName.trim() || !form.repLastName.trim()) return "Completá el nombre y el apellido del representante legal.";
     if (!/^\d{7,8}$/.test(form.repDni.trim())) return "El DNI del representante tiene que tener 7 u 8 números, sin puntos.";
     if (!/^\S+@\S+\.\S+$/.test(form.repEmail.trim())) return "Ingresá un correo válido para el representante legal.";
@@ -55,9 +60,24 @@ export default function Register() {
     return "";
   }
 
+  function goNext() {
+    const problem = validateUser();
+    setError(problem);
+    if (!problem) setStep(2);
+  }
+
+  function goBack() {
+    setError("");
+    setStep(1);
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
-    const problem = validate();
+    if (step === 1) {
+      goNext();
+      return;
+    }
+    const problem = validateUser() || validateRep();
     if (problem) {
       setError(problem);
       return;
@@ -122,6 +142,9 @@ export default function Register() {
     >
       <form className="form" onSubmit={handleSubmit} noValidate>
         {error && <div className="form-error" role="alert">{error}</div>}
+        <p className="form-step" aria-live="polite">Paso {step} de 2</p>
+        {step === 1 ? (
+          <>
         <div className="form-row">
           <div className="field">
             <label htmlFor="name">Nombre</label>
@@ -158,7 +181,11 @@ export default function Register() {
           </div>
         </div>
 
-        <div className="form-section">
+            <button type="submit" className="btn btn-primary">Siguiente</button>
+          </>
+        ) : (
+          <>
+        <div className="form-section form-section-first">
           <h2>Representante legal</h2>
           <p>Es quien autoriza tu cuenta. Va a recibir un link para aprobarla o rechazarla.</p>
         </div>
@@ -183,9 +210,14 @@ export default function Register() {
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? "Creando cuenta..." : "Creá tu cuenta"}
-        </button>
+            <div className="form-actions">
+              <button type="button" className="btn btn-ghost" onClick={goBack} disabled={loading}>Volver</button>
+              <button type="submit" className="btn btn-primary" disabled={loading}>
+                {loading ? "Creando cuenta..." : "Creá tu cuenta"}
+              </button>
+            </div>
+          </>
+        )}
       </form>
     </AuthLayout>
   );

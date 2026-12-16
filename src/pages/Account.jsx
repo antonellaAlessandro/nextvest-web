@@ -214,6 +214,8 @@ function GuardianCard({ userId }) {
 /* ---------- Perfil de inversor ---------- */
 
 function ProfileCard({ profile }) {
+  const left = typeof profile?.retakesLeft === "number" ? profile.retakesLeft : null;
+  const blocked = left === 0;
   return (
     <section className="ac-card">
       <h3>Perfil de inversor</h3>
@@ -223,15 +225,25 @@ function ProfileCard({ profile }) {
             <Line label="Tu perfil" value={PROFILE_NAME[profile.type] ?? String(profile.type ?? "").toLowerCase()} />
             <Line label="Último test" value={fmtDate(profile.evaluationDate)} />
           </div>
-          <p className="ac-hint ac-note">Podés repetir el test cuando quieras. Tu perfil se actualiza con el nuevo resultado.</p>
+          <p className="ac-hint ac-note">
+            {blocked
+              ? `Ya usaste las 3 repeticiones de los últimos 12 meses. Vas a poder repetirlo el ${fmtDate(profile.nextRetakeDate)}.`
+              : left === null
+                ? "Tu perfil se actualiza con el nuevo resultado."
+                : `Podés repetir el test hasta 3 veces por año. Te ${left === 1 ? "queda 1 repetición" : `quedan ${left} repeticiones`}.`}
+          </p>
         </>
       ) : (
         <p className="ac-muted">Todavía no hiciste el test de perfil de inversor.</p>
       )}
       <div className="ac-actions">
-        <Link to="/app/perfil" className="btn btn-ghost">
-          {profile ? "Repetir el test" : "Hacer el test"}
-        </Link>
+        {blocked ? (
+          <button type="button" className="btn btn-ghost" disabled>Repetir el test</button>
+        ) : (
+          <Link to="/app/perfil" className="btn btn-ghost">
+            {profile ? "Repetir el test" : "Hacer el test"}
+          </Link>
+        )}
       </div>
     </section>
   );

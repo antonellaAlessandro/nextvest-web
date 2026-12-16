@@ -82,6 +82,14 @@ export default function Profile() {
   const [resultType, setResultType] = useState(null);
   const [goStage4, setGoStage4] = useState(false);
 
+  const left = typeof profile?.retakesLeft === "number" ? profile.retakesLeft : null;
+  const blocked = left === 0;
+  const retakeNote = blocked
+    ? `Ya usaste las 3 repeticiones de los últimos 12 meses. Vas a poder repetirlo el ${formatDate(profile?.nextRetakeDate)}.`
+    : left === null
+      ? ""
+      : `Podés repetir el test hasta 3 veces por año. Te ${left === 1 ? "queda 1 repetición" : `quedan ${left} repeticiones`}.`;
+
   const last = index === QUESTIONS.length - 1;
   const current = QUESTIONS[index];
   const selected = answers[index];
@@ -145,8 +153,9 @@ export default function Profile() {
         <h2 className="pf-title">{info?.title ?? "Definido"}</h2>
         {info && <p className="pf-text">{info.text}</p>}
         {profile?.evaluationDate && <p className="pf-meta">Evaluado el {formatDate(profile.evaluationDate)}</p>}
+        <p className="pf-meta">{retakeNote}</p>
         <div className="pf-actions">
-          <button type="button" className="btn btn-ghost" onClick={startQuiz}>Repetir el test</button>
+          <button type="button" className="btn btn-ghost" onClick={startQuiz} disabled={blocked}>Repetir el test</button>
           <Link to="/app/mercado" className="btn btn-primary">Ir al mercado</Link>
         </div>
       </div>
@@ -162,7 +171,7 @@ export default function Profile() {
         <h2 className="pf-title">Perfil {info ? info.title.toLowerCase() : "definido"}</h2>
         {info && <p className="pf-text">{info.text}</p>}
         <p className="pf-meta">
-          {goStage4 ? "Etapa 3 completa." : "Podés repetir el test cuando quieras."}
+          {goStage4 ? "Etapa 3 completa." : retakeNote}
         </p>
         <div className="pf-actions">
           {goStage4 ? (

@@ -14,16 +14,16 @@ const TYPES = {
   SELL: { label: "Venta", cls: "" },
 };
 
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+// "16 dic 2026 · 14:32": corta y de ancho parejo, para que entre completa en la fila.
 function formatDateTime(iso) {
   if (!iso) return "";
-  return new Date(iso).toLocaleString("es-AR", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} · ${hh}:${mm}`;
 }
 
 export default function Activity() {
