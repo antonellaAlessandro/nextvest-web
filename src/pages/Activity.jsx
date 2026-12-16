@@ -94,10 +94,10 @@ export default function Activity() {
                   <span className={`ac-tag ${t.cls}`}>{t.label}</span>
                   <small>{formatDateTime(o.dateTime)}</small>
                 </div>
-                <div className="ac-detail num">
-                  {o.units} × {money(o.unitPrice)}
+                <div className="ac-amt num">
+                  <b>{money(o.totalAmount)}</b>
+                  <small>{o.units} × {money(o.unitPrice)}</small>
                 </div>
-                <div className="ac-total num">{money(o.totalAmount)}</div>
               </div>
             );
           })

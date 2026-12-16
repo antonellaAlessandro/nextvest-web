@@ -18,6 +18,7 @@
 }
 
 .ac-card {
+  container-type: inline-size;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -63,7 +64,7 @@
 
 .ac-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 178px 150px 120px;
+  grid-template-columns: 34px minmax(0, 1fr) 150px 130px;
   align-items: center;
   gap: 12px;
   padding: 13px 0;
@@ -132,20 +133,22 @@
   color: #f3dcf0;
 }
 
-.ac-detail {
-  color: var(--text-muted);
+.ac-amt {
   text-align: right;
   white-space: nowrap;
-  font-weight: 400;
-  font-size: 12.5px;
 }
 
-.ac-total {
-  min-width: 0;
-  text-align: right;
-  white-space: nowrap;
-  font-size: 13.5px;
+.ac-amt b {
+  display: block;
+  font-size: 14px;
   font-weight: 400;
+}
+
+.ac-amt small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .ac-empty {
@@ -166,18 +169,16 @@
   font-size: 16px;
 }
 
-@media (max-width: 820px) {
+/* Se adapta al ancho de la tarjeta (no al de la pantalla): con poco lugar, la fecha pasa debajo del nombre. */
+@container (max-width: 470px) {
   .ac-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
   }
   .ac-when {
     grid-column: 2;
     grid-row: 2;
   }
-  .ac-detail {
-    display: none;
-  }
-  .ac-total {
+  .ac-amt {
     grid-column: 3;
     grid-row: 1 / 3;
   }
